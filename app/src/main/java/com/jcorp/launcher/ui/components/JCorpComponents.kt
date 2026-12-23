@@ -1,10 +1,16 @@
 package com.jcorp.launcher.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -416,13 +422,14 @@ fun TileGridLayout(
     Layout(
         modifier = modifier,
         content = {
-            for (pt in placed) {
+            placed.forEachIndexed { index, (tile, _, _, _, _) ->
                 TileCard(
-                    tile = pt.tile,
+                    tile = tile,
                     appMap = appMap,
                     tileStyle = tileStyle,
-                    onSlotClick = { slotIdx, app -> onSlotClick(pt.tile, slotIdx, app) },
-                    onTileLongPress = { onTileLongPress(pt.tile) }
+                    onSlotClick = { slotIdx, app -> onSlotClick(tile, slotIdx, app) },
+                    onTileLongPress = { onTileLongPress(tile) },
+                    staggerIndex = index
                 )
             }
         }
@@ -456,7 +463,8 @@ private fun TileCard(
     appMap: Map<String, AppInfo>,
     tileStyle: TileStyle,
     onSlotClick: (slotIndex: Int, app: AppInfo?) -> Unit,
-    onTileLongPress: () -> Unit
+    onTileLongPress: () -> Unit,
+    staggerIndex: Int = 0
 ) {
     val slotApps = tile.slots.map { pkg -> pkg?.let { appMap[it] } }
 
@@ -493,6 +501,7 @@ private fun TileCard(
                 isTall = tile.kind == TileKind.TALL_1X2,
                 compact = false,
                 showLabel = true,
+                staggerIndex = staggerIndex,
                 onClick = { onSlotClick(0, slotApps.firstOrNull()) },
                 onLongPress = onTileLongPress,
                 modifier = Modifier.fillMaxSize()
@@ -508,6 +517,7 @@ private fun TileCard(
                         tileStyle = tileStyle,
                         compact = true,
                         showLabel = false,
+                        staggerIndex = staggerIndex,
                         onClick = { onSlotClick(0, slotApps.getOrNull(0)) },
                         onLongPress = onTileLongPress,
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -518,6 +528,7 @@ private fun TileCard(
                         tileStyle = tileStyle,
                         compact = true,
                         showLabel = false,
+                        staggerIndex = staggerIndex + 1,
                         onClick = { onSlotClick(1, slotApps.getOrNull(1)) },
                         onLongPress = onTileLongPress,
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -530,6 +541,7 @@ private fun TileCard(
                         tileStyle = tileStyle,
                         compact = true,
                         showLabel = false,
+                        staggerIndex = staggerIndex + 2,
                         onClick = { onSlotClick(2, slotApps.getOrNull(2)) },
                         onLongPress = onTileLongPress,
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -540,6 +552,7 @@ private fun TileCard(
                         tileStyle = tileStyle,
                         compact = true,
                         showLabel = false,
+                        staggerIndex = staggerIndex + 3,
                         onClick = { onSlotClick(3, slotApps.getOrNull(3)) },
                         onLongPress = onTileLongPress,
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -558,6 +571,7 @@ private fun TileCard(
                         compact = true,
                         horizontalStrip = true,
                         showLabel = true,
+                        staggerIndex = staggerIndex + i,
                         onClick = { onSlotClick(i, slotApps.getOrNull(i)) },
                         onLongPress = onTileLongPress,
                         modifier = Modifier.weight(1f).fillMaxWidth()
@@ -575,6 +589,7 @@ private fun TileCard(
                         tileStyle = tileStyle,
                         compact = true,
                         showLabel = false,
+                        staggerIndex = staggerIndex + i,
                         onClick = { onSlotClick(i, slotApps.getOrNull(i)) },
                         onLongPress = onTileLongPress,
                         modifier = Modifier.weight(1f).fillMaxHeight()
@@ -598,6 +613,7 @@ private fun SingleTileSlot(
     compact: Boolean = false,
     horizontalStrip: Boolean = false,
     showLabel: Boolean = true,
+    staggerIndex: Int = 0,
     onClick: () -> Unit,
     onLongPress: () -> Unit
 ) {
@@ -606,27 +622,62 @@ private fun SingleTileSlot(
     val isPressed by interactionSource.collectIsPressedAsState()
 
     var appeared by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { appeared = true }
+    LaunchedEffect(staggerIndex) {
+        val entranceDelay = (staggerIndex * 24).coerceAtMost(320).toLong()
+        if (entranceDelay > 0) delay(entranceDelay)
+        appeared = true
+    }
 
     val entranceScale by animateFloatAsState(
-        targetValue = if (appeared) 1f else 0.90f,
-        animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow),
+        targetValue = if (appeared) 1f else 0.85f,
+        animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMediumLow),
         label = "tileEntranceScale"
     )
     val entranceAlpha by animateFloatAsState(
         targetValue = if (appeared) 1f else 0f,
-        animationSpec = tween(durationMillis = 260),
+        animationSpec = tween(durationMillis = 240),
         label = "tileEntranceAlpha"
     )
     val pressScale by animateFloatAsState(
         targetValue = when {
-            isPressed -> 0.93f
-            isHovered -> 1.025f
+            isPressed -> 0.92f
+            isHovered -> 1.03f
             else -> 1f
         },
-        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMedium),
+        animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMedium),
         label = "tilePressScale"
     )
+
+    // 3D Perspective Tilt on Press & Hover
+    val tiltX by animateFloatAsState(
+        targetValue = when {
+            isPressed -> -5f
+            isHovered -> -2f
+            else -> 0f
+        },
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
+        label = "tileTiltX"
+    )
+    val tiltY by animateFloatAsState(
+        targetValue = when {
+            isPressed -> 5f
+            isHovered -> 2f
+            else -> 0f
+        },
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
+        label = "tileTiltY"
+    )
+
+    val iconScale by animateFloatAsState(
+        targetValue = when {
+            isPressed -> 0.88f
+            isHovered -> 1.08f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
+        label = "iconScale"
+    )
+
     val animatedBg by animateColorAsState(
         targetValue = backgroundColor,
         animationSpec = tween(durationMillis = 240),
@@ -634,7 +685,8 @@ private fun SingleTileSlot(
     )
     val borderColor by animateColorAsState(
         targetValue = when {
-            isHovered || isPressed -> Color.White
+            isPressed -> Color.White
+            isHovered -> Color.White.copy(alpha = 0.9f)
             tileStyle == TileStyle.GLASS -> Color.White.copy(alpha = 0.28f)
             else -> Color.Transparent
         },
@@ -652,16 +704,28 @@ private fun SingleTileSlot(
     }
 
     val topGlow = Color(
-        red = (animatedBg.red * 1.18f).coerceIn(0f, 1f),
-        green = (animatedBg.green * 1.18f).coerceIn(0f, 1f),
-        blue = (animatedBg.blue * 1.18f).coerceIn(0f, 1f),
+        red = (animatedBg.red * 1.22f).coerceIn(0f, 1f),
+        green = (animatedBg.green * 1.22f).coerceIn(0f, 1f),
+        blue = (animatedBg.blue * 1.22f).coerceIn(0f, 1f),
         alpha = animatedBg.alpha
     )
     val bottomShade = Color(
-        red = (animatedBg.red * 0.72f).coerceIn(0f, 1f),
-        green = (animatedBg.green * 0.72f).coerceIn(0f, 1f),
-        blue = (animatedBg.blue * 0.72f).coerceIn(0f, 1f),
+        red = (animatedBg.red * 0.68f).coerceIn(0f, 1f),
+        green = (animatedBg.green * 0.68f).coerceIn(0f, 1f),
+        blue = (animatedBg.blue * 0.68f).coerceIn(0f, 1f),
         alpha = animatedBg.alpha
+    )
+
+    // Animated Sheen Highlight Sweep for extra glossy depth
+    val infiniteTransition = rememberInfiniteTransition(label = "tileSheen")
+    val sheenProgress by infiniteTransition.animateFloat(
+        initialValue = -0.6f,
+        targetValue = 1.6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 2800, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "sheenFloat"
     )
 
     Box(
@@ -670,6 +734,9 @@ private fun SingleTileSlot(
                 val s = entranceScale * pressScale
                 scaleX = s
                 scaleY = s
+                rotationX = tiltX
+                rotationY = tiltY
+                cameraDistance = 16f * density
                 alpha = entranceAlpha
             }
             .clipToBounds()
@@ -723,6 +790,24 @@ private fun SingleTileSlot(
             }
         }
 
+        // Glossy Sheen Overlay when Hovered or Pressed
+        if (isHovered || isPressed) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val sheenX = size.width * sheenProgress
+                drawRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            Color.White.copy(alpha = if (isPressed) 0.22f else 0.12f),
+                            Color.Transparent
+                        ),
+                        start = Offset(sheenX - size.width * 0.3f, 0f),
+                        end = Offset(sheenX + size.width * 0.3f, size.height)
+                    )
+                )
+            }
+        }
+
         if (horizontalStrip) {
             Row(
                 modifier = Modifier
@@ -730,7 +815,9 @@ private fun SingleTileSlot(
                     .padding(horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppIconGraphic(app = app, size = iconSize)
+                Box(modifier = Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }) {
+                    AppIconGraphic(app = app, size = iconSize)
+                }
                 if (showLabel && app != null) {
                     Spacer(Modifier.width(6.dp))
                     Text(
@@ -751,7 +838,9 @@ private fun SingleTileSlot(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center
             ) {
-                AppIconGraphic(app = app, size = iconSize)
+                Box(modifier = Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }) {
+                    AppIconGraphic(app = app, size = iconSize)
+                }
                 if (showLabel && !compact && app != null) {
                     Spacer(Modifier.height(if (isLarge) 10.dp else 6.dp))
                     Text(

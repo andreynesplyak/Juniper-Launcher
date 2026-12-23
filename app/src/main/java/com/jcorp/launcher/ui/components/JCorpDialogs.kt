@@ -70,8 +70,8 @@ fun SharpDialogFrame(
         var visible by remember { mutableStateOf(false) }
         LaunchedEffect(Unit) { visible = true }
         val scale by animateFloatAsState(
-            targetValue = if (visible) 1f else 0.92f,
-            animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow),
+            targetValue = if (visible) 1f else 0.85f,
+            animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMediumLow),
             label = "dialogScale"
         )
         val alpha by animateFloatAsState(
@@ -134,8 +134,12 @@ fun SharpButton(
     val isHovered by interactionSource.collectIsHoveredAsState()
 
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.95f else 1f,
-        animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMedium),
+        targetValue = when {
+            isPressed -> 0.94f
+            isHovered -> 1.03f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMedium),
         label = "btnScale"
     )
     val animatedBg by animateColorAsState(

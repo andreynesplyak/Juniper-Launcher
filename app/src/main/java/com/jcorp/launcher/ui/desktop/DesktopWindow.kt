@@ -12,7 +12,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -77,8 +79,8 @@ fun DesktopWindow(
     LaunchedEffect(window.id) { appeared = true }
 
     val openScale by animateFloatAsState(
-        targetValue = if (appeared) 1f else 0.92f,
-        animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow),
+        targetValue = if (appeared) 1f else 0.84f,
+        animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMediumLow),
         label = "winOpenScale"
     )
     val openAlpha by animateFloatAsState(
@@ -92,10 +94,16 @@ fun DesktopWindow(
     val targetWDp = if (window.isMaximized) with(density) { desktopWidthPx.toDp() } else window.widthDp.dp
     val targetHDp = if (window.isMaximized) with(density) { desktopHeightPx.toDp() } else window.heightDp.dp
 
-    val animatedXDp by animateDpAsState(targetXDp, spring(stiffness = Spring.StiffnessMedium), label = "winX")
-    val animatedYDp by animateDpAsState(targetYDp, spring(stiffness = Spring.StiffnessMedium), label = "winY")
-    val animatedWDp by animateDpAsState(targetWDp, spring(stiffness = Spring.StiffnessMedium), label = "winW")
-    val animatedHDp by animateDpAsState(targetHDp, spring(stiffness = Spring.StiffnessMedium), label = "winH")
+    val animatedXDp by animateDpAsState(targetXDp, spring(stiffness = Spring.StiffnessMedium, dampingRatio = 0.75f), label = "winX")
+    val animatedYDp by animateDpAsState(targetYDp, spring(stiffness = Spring.StiffnessMedium, dampingRatio = 0.75f), label = "winY")
+    val animatedWDp by animateDpAsState(targetWDp, spring(stiffness = Spring.StiffnessMedium, dampingRatio = 0.75f), label = "winW")
+    val animatedHDp by animateDpAsState(targetHDp, spring(stiffness = Spring.StiffnessMedium, dampingRatio = 0.75f), label = "winH")
+
+    val animatedShadow by animateDpAsState(
+        targetValue = if (isActive) 24.dp else 6.dp,
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMedium),
+        label = "winShadow"
+    )
 
     val greenDot by animateColorAsState(
         targetValue = if (isActive) JCorpColors.DotGreenActive else JCorpColors.DotGreenInactive,
@@ -113,7 +121,7 @@ fun DesktopWindow(
         label = "dotRed"
     )
     val borderColor by animateColorAsState(
-        targetValue = if (isActive) Color.White.copy(alpha = 0.28f) else Color.Black.copy(alpha = 0.6f),
+        targetValue = if (isActive) Color.White.copy(alpha = 0.32f) else Color.Black.copy(alpha = 0.6f),
         animationSpec = tween(180),
         label = "winBorder"
     )
@@ -131,7 +139,7 @@ fun DesktopWindow(
                 scaleY = openScale
                 alpha = openAlpha
             }
-            .shadow(if (isActive) 18.dp else 6.dp)
+            .shadow(animatedShadow)
             .border(width = 0.75.dp, color = borderColor)
             .pointerInput(window.id) {
                 detectTapGestures(onPress = {
@@ -246,11 +254,23 @@ private fun TrafficLightDot(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    val isHovered by interactionSource.collectIsHoveredAsState()
+
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.78f else 1f,
+        targetValue = when {
+            isPressed -> 0.75f
+            isHovered -> 1.22f
+            else -> 1f
+        },
         animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
         label = "dotScale"
     )
+    val borderWidth by animateDpAsState(
+        targetValue = if (isHovered) 1.dp else 0.dp,
+        animationSpec = tween(140),
+        label = "dotBorder"
+    )
+
     Box(
         modifier = Modifier
             .size(15.dp)
@@ -260,6 +280,8 @@ private fun TrafficLightDot(
             }
             .clip(CircleShape)
             .background(color)
+            .then(if (borderWidth > 0.dp) Modifier.border(borderWidth, Color.White.copy(alpha = 0.7f), CircleShape) else Modifier)
+            .hoverable(interactionSource)
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,

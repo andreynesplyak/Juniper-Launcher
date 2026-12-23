@@ -16,10 +16,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -32,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Devices
@@ -141,11 +145,17 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    // Animate smooth transition when switching between Desktop and Phone layout modes
+                    // Animate smooth 3D depth zoom transition when switching between Desktop and Phone layout modes
                     AnimatedContent(
                         targetState = isDesktopMode,
                         transitionSpec = {
-                            (fadeIn(tween(260)) + scaleIn(initialScale = 0.97f)) togetherWith fadeOut(tween(200))
+                            if (targetState) {
+                                (fadeIn(tween(320)) + scaleIn(initialScale = 0.88f, transformOrigin = TransformOrigin(0.5f, 0.5f))) togetherWith
+                                    (fadeOut(tween(240)) + scaleOut(targetScale = 1.08f, transformOrigin = TransformOrigin(0.5f, 0.5f)))
+                            } else {
+                                (fadeIn(tween(320)) + scaleIn(initialScale = 1.08f, transformOrigin = TransformOrigin(0.5f, 0.5f))) togetherWith
+                                    (fadeOut(tween(240)) + scaleOut(targetScale = 0.88f, transformOrigin = TransformOrigin(0.5f, 0.5f)))
+                            }
                         },
                         label = "modeTransition"
                     ) { desktop ->
@@ -206,11 +216,13 @@ class MainActivity : ComponentActivity() {
                                 targetState = phoneScreen,
                                 transitionSpec = {
                                     if (targetState > initialState) {
-                                        (slideInVertically(tween(260)) { it / 8 } + fadeIn(tween(220))) togetherWith
-                                            fadeOut(tween(160))
+                                        (slideInVertically(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)) { it / 6 } +
+                                            scaleIn(initialScale = 0.92f) + fadeIn(tween(220))) togetherWith
+                                            (scaleOut(targetScale = 1.04f) + fadeOut(tween(180)))
                                     } else {
-                                        fadeIn(tween(200)) togetherWith
-                                            (slideOutVertically(tween(220)) { it / 10 } + fadeOut(tween(160)))
+                                        (scaleIn(initialScale = 1.04f) + fadeIn(tween(200))) togetherWith
+                                            (slideOutVertically(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)) { it / 6 } +
+                                                scaleOut(targetScale = 0.92f) + fadeOut(tween(180)))
                                     }
                                 },
                                 label = "phoneScreenTransition"

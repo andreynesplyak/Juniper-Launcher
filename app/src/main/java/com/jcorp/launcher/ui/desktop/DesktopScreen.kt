@@ -22,7 +22,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -234,11 +236,11 @@ fun DesktopScreen(
                 androidx.compose.animation.AnimatedVisibility(
                     visible = isStartMenuOpen,
                     enter = fadeIn(tween(180)) +
-                        slideInVertically(spring(dampingRatio = 0.78f, stiffness = Spring.StiffnessMedium)) { it / 5 } +
-                        scaleIn(initialScale = 0.94f, transformOrigin = TransformOrigin(0f, 1f)),
+                        slideInVertically(spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMediumLow)) { it / 4 } +
+                        scaleIn(initialScale = 0.88f, transformOrigin = TransformOrigin(0f, 1f)),
                     exit = fadeOut(tween(140)) +
-                        slideOutVertically(tween(140)) { it / 6 } +
-                        scaleOut(targetScale = 0.95f, transformOrigin = TransformOrigin(0f, 1f)),
+                        slideOutVertically(tween(140)) { it / 5 } +
+                        scaleOut(targetScale = 0.90f, transformOrigin = TransformOrigin(0f, 1f)),
                     modifier = Modifier.align(Alignment.BottomStart)
                 ) {
                     StartMenuPopup(
@@ -275,8 +277,8 @@ fun DesktopScreen(
                 // Clock/Date quick popup
                 androidx.compose.animation.AnimatedVisibility(
                     visible = showClockPopup,
-                    enter = fadeIn(tween(160)) + slideInVertically { it / 3 } + scaleIn(initialScale = 0.95f, transformOrigin = TransformOrigin(1f, 1f)),
-                    exit = fadeOut(tween(120)) + slideOutVertically { it / 3 } + scaleOut(targetScale = 0.95f, transformOrigin = TransformOrigin(1f, 1f)),
+                    enter = fadeIn(tween(160)) + slideInVertically(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)) { it / 3 } + scaleIn(initialScale = 0.88f, transformOrigin = TransformOrigin(1f, 1f)),
+                    exit = fadeOut(tween(120)) + slideOutVertically(tween(120)) { it / 3 } + scaleOut(targetScale = 0.90f, transformOrigin = TransformOrigin(1f, 1f)),
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(end = 8.dp, bottom = 6.dp)
@@ -315,43 +317,65 @@ fun DesktopScreen(
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Circular "J" Start button with animated color & press spring
+                // Circular "J" Start button with glowing halo & press spring
                 val startBtnInteraction = remember { MutableInteractionSource() }
                 val startBtnPressed by startBtnInteraction.collectIsPressedAsState()
+                val startBtnHovered by startBtnInteraction.collectIsHoveredAsState()
                 val startBtnScale by animateFloatAsState(
-                    targetValue = if (startBtnPressed) 0.88f else 1f,
-                    animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMedium),
+                    targetValue = when {
+                        startBtnPressed -> 0.86f
+                        startBtnHovered || isStartMenuOpen -> 1.08f
+                        else -> 1f
+                    },
+                    animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
                     label = "startBtnScale"
                 )
                 val startBtnBg by animateColorAsState(
-                    targetValue = if (isStartMenuOpen) Color(0xFF001BE0) else JCorpColors.StartButtonBg,
+                    targetValue = if (isStartMenuOpen || startBtnHovered) Color(0xFF001BE0) else JCorpColors.StartButtonBg,
                     animationSpec = tween(200),
                     label = "startBtnBg"
                 )
                 val startBtnBorder by animateColorAsState(
-                    targetValue = if (isStartMenuOpen) Color.White else JCorpColors.StartButtonRing,
+                    targetValue = if (isStartMenuOpen || startBtnHovered) Color.White else JCorpColors.StartButtonRing,
                     animationSpec = tween(200),
                     label = "startBtnBorder"
                 )
-                Box(
-                    modifier = Modifier
-                        .size(34.dp)
-                        .graphicsLayer { scaleX = startBtnScale; scaleY = startBtnScale }
-                        .clip(CircleShape)
-                        .background(startBtnBg)
-                        .border(1.5.dp, startBtnBorder, CircleShape)
-                        .clickable(interactionSource = startBtnInteraction, indication = null) {
-                            showClockPopup = false
-                            onToggleStartMenu()
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "J",
-                        color = Color.White,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium
-                    )
+                val haloAlpha by animateFloatAsState(
+                    targetValue = if (isStartMenuOpen || startBtnHovered) 0.45f else 0f,
+                    animationSpec = tween(240),
+                    label = "haloAlpha"
+                )
+                Box(contentAlignment = Alignment.Center) {
+                    if (haloAlpha > 0f) {
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .graphicsLayer { alpha = haloAlpha }
+                                .clip(CircleShape)
+                                .background(Color(0xFF001BE0))
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .graphicsLayer { scaleX = startBtnScale; scaleY = startBtnScale }
+                            .clip(CircleShape)
+                            .background(startBtnBg)
+                            .border(1.5.dp, startBtnBorder, CircleShape)
+                            .hoverable(startBtnInteraction)
+                            .clickable(interactionSource = startBtnInteraction, indication = null) {
+                                showClockPopup = false
+                                onToggleStartMenu()
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "J",
+                            color = Color.White,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
 
                 Spacer(Modifier.width(8.dp))
@@ -456,18 +480,25 @@ private fun TaskbarIconItem(
     val bg = if (tileStyle == TileStyle.GLASS) Color(0xFF1E1E1E) else Color(app.accentColor ?: 0xFF00C853L)
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    val isHovered by interactionSource.collectIsHoveredAsState()
+
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.86f else 1f,
-        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
+        targetValue = when {
+            isPressed -> 0.86f
+            isHovered -> 1.12f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = 0.58f, stiffness = Spring.StiffnessMedium),
         label = "taskbarIconScale"
     )
     val barWidth by animateDpAsState(
         targetValue = when {
             isActive -> 22.dp
             isOpen -> 14.dp
+            isHovered -> 10.dp
             else -> 0.dp
         },
-        animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMedium),
+        animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMedium),
         label = "taskbarBarWidth"
     )
 
@@ -475,6 +506,7 @@ private fun TaskbarIconItem(
         modifier = Modifier
             .size(width = 36.dp, height = 42.dp)
             .graphicsLayer { scaleX = scale; scaleY = scale }
+            .hoverable(interactionSource)
             .pointerInput(app.packageName) {
                 awaitPointerEventScope {
                     while (true) {

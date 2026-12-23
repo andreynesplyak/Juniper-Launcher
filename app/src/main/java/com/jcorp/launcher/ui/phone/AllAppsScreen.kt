@@ -13,7 +13,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -261,10 +263,30 @@ private fun AllAppsRow(
     }
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    val isHovered by interactionSource.collectIsHoveredAsState()
+
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.96f else 1f,
-        animationSpec = spring(dampingRatio = 0.65f, stiffness = Spring.StiffnessMedium),
+        targetValue = when {
+            isPressed -> 0.94f
+            isHovered -> 1.025f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
         label = "appRowScale"
+    )
+    val tiltZ by animateFloatAsState(
+        targetValue = if (isPressed) -2.5f else 0f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium),
+        label = "appRowTilt"
+    )
+    val iconScale by animateFloatAsState(
+        targetValue = when {
+            isPressed -> 0.88f
+            isHovered -> 1.08f
+            else -> 1f
+        },
+        animationSpec = spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMedium),
+        label = "appRowIconScale"
     )
 
     Row(
@@ -273,7 +295,9 @@ private fun AllAppsRow(
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
+                rotationZ = tiltZ
             }
+            .hoverable(interactionSource)
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {
@@ -299,12 +323,14 @@ private fun AllAppsRow(
                 .size(iconBoxSize)
                 .background(bgColor)
                 .then(
-                    if (tileStyle == TileStyle.GLASS) Modifier.border(0.75.dp, Color.White.copy(alpha = 0.28f))
+                    if (tileStyle == TileStyle.GLASS || isHovered) Modifier.border(0.75.dp, Color.White.copy(alpha = if (isHovered) 0.8f else 0.28f))
                     else Modifier
                 ),
             contentAlignment = Alignment.Center
         ) {
-            AppIconGraphic(app = app, size = if (compact) 28.dp else 40.dp)
+            Box(modifier = Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }) {
+                AppIconGraphic(app = app, size = if (compact) 28.dp else 40.dp)
+            }
         }
         Spacer(Modifier.width(if (compact) 10.dp else 14.dp))
         Text(
