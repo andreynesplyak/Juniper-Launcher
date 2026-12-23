@@ -598,7 +598,7 @@ private fun SettingsWindowContent(
                 ) {
                     Box(modifier = Modifier.size(14.dp).background(accent.primary))
                     Spacer(Modifier.width(6.dp))
-                    Text(accent.label, color = Color.White, fontSize = 11.sp)
+                    Text(stringResource(accent.labelRes), color = Color.White, fontSize = 11.sp)
                 }
             }
         }
