@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">JCorp Launcher</string>
+
+    <!-- Common -->
+    <string name="hello_user">Cześć, %1$s</string>
+    <string name="all_apps">Wszystkie aplikacje</string>
+    <string name="tiles">Kafelki</string>
+    <string name="search">Szukaj</string>
+    <string name="search_apps_hint">Szukaj aplikacji…</string>
+    <string name="power_off">Zasilanie</string>
+    <string name="nothing_found">Nic nie znaleziono</string>
+    <string name="add_tile">+ Dodaj kafelek</string>
+    <string name="settings">Ustawienia</string>
+    <string name="jcorp_settings">Ustawienia JCorp</string>
+    <string name="android_settings">Ustawienia Android</string>
+    <string name="phone_mode">Tryb telefonu</string>
+    <string name="desktop_mode">Desktop (x86)</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_phone">Telefon</string>
+    <string name="cancel">Anuluj</string>
+    <string name="save">Zapisz</string>
+    <string name="done">Gotowe</string>
+    <string name="delete">Usuń</string>
+    <string name="move_up">↑ Wyżej</string>
+    <string name="move_down">↓ Niżej</string>
+    <string name="open">Otwórz</string>
+    <string name="clear_slot">Wyczyść slot</string>
+    <string name="date_time_settings">Ustawienia daty i godziny</string>
+
+    <!-- Tile styles & kinds -->
+    <string name="style_colored">Kolorowe (Metro)</string>
+    <string name="style_glass">Ciemne (Glass)</string>
+    <string name="tile_wide_2x1">Szeroki 2×1</string>
+    <string name="tile_tall_1x2">Wysoki 1×2</string>
+    <string name="tile_large_2x2">Duży 2×2</string>
+    <string name="tile_square_1x1">Kwadrat 1×1</string>
+    <string name="tile_split_2x2">Siatka 2×2</string>
+    <string name="tile_split_h2">2 paski (poz.)</string>
+    <string name="tile_split_h3">3 paski (poz.)</string>
+    <string name="tile_split_v2">2 paski (pion.)</string>
+    <string name="tile_split_v3">3 paski (pion.)</string>
+
+    <!-- Built-in utility titles -->
+    <string name="builtin_hub">JCorp Hub</string>
+    <string name="builtin_explorer">Eksplorator aplikacji</string>
+    <string name="builtin_notes">Notatki</string>
+    <string name="builtin_calculator">Kalkulator</string>
+    <string name="builtin_settings">Ustawienia JCorp</string>
+    <string name="builtin_hub_short">Hub</string>
+    <string name="builtin_explorer_short">Aplikacje</string>
+    <string name="builtin_notes_short">Notatki</string>
+    <string name="builtin_calculator_short">Kalk.</string>
+    <string name="builtin_settings_short">Ustaw.</string>
+
+    <!-- Dialogs & Context Menu -->
+    <string name="username_title">Nazwa użytkownika</string>
+    <string name="pick_app_title">Wybierz aplikację</string>
+    <string name="tile_settings_title">Ustawienia kafelka</string>
+    <string name="tile_size_and_type">Rozmiar i układ</string>
+    <string name="tile_app_slots">Sloty aplikacji (%1$d)</string>
+    <string name="pick_app_placeholder">Wybierz aplikację…</string>
+    <string name="tile_color_label">Kolor kafelka (zapasowy / puste sloty)</string>
+    <string name="builtin_module_subtitle">Wbudowany moduł JCorp</string>
+    <string name="builtin_window_subtitle">Wbudowane okno JCorp</string>
+    <string name="pin_to_start">Przypnij do menu Start</string>
+    <string name="pin_to_home">Dodaj na ekran główny</string>
+    <string name="unpin_taskbar">Odepnij od paska zadań</string>
+    <string name="pin_taskbar">Przypnij do paska zadań</string>
+    <string name="app_info">O aplikacji</string>
+    <string name="uninstall">Odinstaluj</string>
+
+    <!-- Settings window -->
+    <string name="interface_mode">Tryb interfejsu</string>
+    <string name="tile_style">Styl kafelków</string>
+    <string name="wallpaper_color">Kolor tapety</string>
+    <string name="language_label">Język</string>
+    <string name="language_system">Systemowy</string>
+    <string name="freeform_title">Okna freeform (Android x86)</string>
+    <string name="freeform_desc">Uruchamiaj aplikacje w pływających oknach, jeśli system to obsługuje</string>
+    <string name="set_default_launcher">Ustaw jako domyślny launcher</string>
+    <string name="reset_tiles">Resetuj kafelki</string>
+
+    <!-- Hub & Notes & Calc -->
+    <string name="stat_arch">Architektura</string>
+    <string name="stat_screen">Ekran</string>
+    <string name="stat_ram">RAM (wolne)</string>
+    <string name="stat_battery">Bateria</string>
+    <string name="stat_apps">Aplikacje</string>
+    <string name="quick_launch_windows">Szybkie uruchamianie okien</string>
+    <string name="windows_on">Okna: WŁ</string>
+    <string name="windows_off">Okna: WYŁ</string>
+    <string name="notes_placeholder">Zacznij pisać notatkę…</string>
+    <string name="calc_error">Błąd</string>
+    <string name="default_notes_text">Witamy w JCorp Launcher!\n\n• Otwórz menu Start przyciskiem J lub klawiszem Win.\n• PPM lub przytrzymaj kafelek, aby go dostosować.\n• PPM lub przytrzymaj aplikację, aby przypiąć ją do paska zadań.</string>
+
+    <!-- Toasts -->
+    <string name="toast_added_start">Dodano do menu Start</string>
+    <string name="toast_added_home">Dodano na ekran główny</string>
+    <string name="toast_layout_reset">Zresetowano układ kafelków</string>
+    <string name="toast_launch_failed">Nie udało się uruchomić aplikacji</string>
+    <string name="toast_app_info_unavailable">Informacje o aplikacji niedostępne</string>
+    <string name="toast_uninstall_unavailable">Odinstalowanie niedostępne</string>
+    <string name="toast_settings_unavailable">Ustawienia niedostępne</string>
+    <string name="toast_no_apps">Nie znaleziono zainstalowanych aplikacji</string>
+</resources>

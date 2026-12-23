@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">JCorp Launcher</string>
+
+    <!-- Common -->
+    <string name="hello_user">Сәлем, %1$s</string>
+    <string name="all_apps">Барлық қолданбалар</string>
+    <string name="tiles">Плиткалар</string>
+    <string name="search">Іздеу</string>
+    <string name="search_apps_hint">Қолданбаларды іздеу…</string>
+    <string name="power_off">Қуат</string>
+    <string name="nothing_found">Ештеңе табылмады</string>
+    <string name="add_tile">+ Плитка қосу</string>
+    <string name="settings">Баптаулар</string>
+    <string name="jcorp_settings">JCorp баптаулары</string>
+    <string name="android_settings">Android баптаулары</string>
+    <string name="phone_mode">Телефон режимі</string>
+    <string name="desktop_mode">Desktop (x86)</string>
+    <string name="mode_auto">Авто</string>
+    <string name="mode_phone">Телефон</string>
+    <string name="cancel">Бас тарту</string>
+    <string name="save">Сақтау</string>
+    <string name="done">Дайын</string>
+    <string name="delete">Жою</string>
+    <string name="move_up">↑ Жоғары</string>
+    <string name="move_down">↓ Төмен</string>
+    <string name="open">Ашу</string>
+    <string name="clear_slot">Ұяшықты тазарту</string>
+    <string name="date_time_settings">Күн мен уақыт баптаулары</string>
+
+    <!-- Tile styles & kinds -->
+    <string name="style_colored">Түрлі-түсті (Metro)</string>
+    <string name="style_glass">Қараңғы (Glass)</string>
+    <string name="tile_wide_2x1">Кең 2×1</string>
+    <string name="tile_tall_1x2">Биік 1×2</string>
+    <string name="tile_large_2x2">Үлкен 2×2</string>
+    <string name="tile_square_1x1">Шаршы 1×1</string>
+    <string name="tile_split_2x2">Тор 2×2</string>
+    <string name="tile_split_h2">2 жолақ (көл.)</string>
+    <string name="tile_split_h3">3 жолақ (көл.)</string>
+    <string name="tile_split_v2">2 жолақ (тік)</string>
+    <string name="tile_split_v3">3 жолақ (тік)</string>
+
+    <!-- Built-in utility titles -->
+    <string name="builtin_hub">JCorp Hub</string>
+    <string name="builtin_explorer">Қолданбалар шолғышы</string>
+    <string name="builtin_notes">Жазбалар</string>
+    <string name="builtin_calculator">Калькулятор</string>
+    <string name="builtin_settings">JCorp баптаулары</string>
+    <string name="builtin_hub_short">Hub</string>
+    <string name="builtin_explorer_short">Қолд.</string>
+    <string name="builtin_notes_short">Жазба</string>
+    <string name="builtin_calculator_short">Кальк.</string>
+    <string name="builtin_settings_short">Бапт.</string>
+
+    <!-- Dialogs & Context Menu -->
+    <string name="username_title">Пайдаланушы аты</string>
+    <string name="pick_app_title">Қолданбаны таңдау</string>
+    <string name="tile_settings_title">Плитка баптаулары</string>
+    <string name="tile_size_and_type">Өлшемі мен түрі</string>
+    <string name="tile_app_slots">Қолданба ұяшықтары (%1$d)</string>
+    <string name="pick_app_placeholder">Қолданбаны таңдау…</string>
+    <string name="tile_color_label">Плитка түсі (резервтік / бос ұяшықтар)</string>
+    <string name="builtin_module_subtitle">Кірістірілген JCorp модулі</string>
+    <string name="builtin_window_subtitle">Кірістірілген JCorp терезесі</string>
+    <string name="pin_to_start">Бастау мәзіріне бекіту</string>
+    <string name="pin_to_home">Басты экранға қосу</string>
+    <string name="unpin_taskbar">Тапсырмалар тақтасынан босату</string>
+    <string name="pin_taskbar">Тапсырмалар тақтасына бекіту</string>
+    <string name="app_info">Қолданба туралы</string>
+    <string name="uninstall">Өшіру</string>
+
+    <!-- Settings window -->
+    <string name="interface_mode">Интерфейс режимі</string>
+    <string name="tile_style">Плитка стилі</string>
+    <string name="wallpaper_color">Түсқағаз түсі</string>
+    <string name="language_label">Тіл</string>
+    <string name="language_system">Жүйелік</string>
+    <string name="freeform_title">Freeform терезелер (Android x86)</string>
+    <string name="freeform_desc">Жүйе қолдаса, қолданбаларды қалқымалы терезеде ашу</string>
+    <string name="set_default_launcher">Әдепкі лаунчер ету</string>
+    <string name="reset_tiles">Плиткаларды қалпына келтіру</string>
+
+    <!-- Hub & Notes & Calc -->
+    <string name="stat_arch">Архитектура</string>
+    <string name="stat_screen">Экран</string>
+    <string name="stat_ram">ЖЖҚ (бос)</string>
+    <string name="stat_battery">Батарея</string>
+    <string name="stat_apps">Қолданбалар</string>
+    <string name="quick_launch_windows">Терезелерді жылдам ашу</string>
+    <string name="windows_on">Терезелер: ҚОСУ</string>
+    <string name="windows_off">Терезелер: ӨШІРУ</string>
+    <string name="notes_placeholder">Жазба енгізе бастаңыз…</string>
+    <string name="calc_error">Қате</string>
+    <string name="default_notes_text">JCorp Launcher-ге қош келдіңіз!\n\n• Бастау мәзірін J түймесімен немесе Win пернесімен ашыңыз.\n• Плитканы баптау үшін оң жақ батырманы басыңыз немесе ұстап тұрыңыз.\n• Қолданбаны тақтаға бекіту үшін ұстап тұрыңыз.</string>
+
+    <!-- Toasts -->
+    <string name="toast_added_start">Бастау мәзіріне қосылды</string>
+    <string name="toast_added_home">Басты экранға қосылды</string>
+    <string name="toast_layout_reset">Плитка торы қалпына келтірілді</string>
+    <string name="toast_launch_failed">Қолданбаны ашу мүмкін болмады</string>
+    <string name="toast_app_info_unavailable">Қолданба туралы ақпарат қолжетімсіз</string>
+    <string name="toast_uninstall_unavailable">Өшіру қолжетімсіз</string>
+    <string name="toast_settings_unavailable">Баптаулар қолжетімсіз</string>
+    <string name="toast_no_apps">Орнатылған қолданбалар табылмады</string>
+</resources>

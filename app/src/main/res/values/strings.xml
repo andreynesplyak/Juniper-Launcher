@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">JCorp Launcher</string>
+
+    <!-- Common -->
+    <string name="hello_user">Hello, %1$s</string>
+    <string name="all_apps">All Apps</string>
+    <string name="tiles">Tiles</string>
+    <string name="search">Search</string>
+    <string name="search_apps_hint">Search apps…</string>
+    <string name="power_off">Power off</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="add_tile">+ Add tile</string>
+    <string name="settings">Settings</string>
+    <string name="jcorp_settings">JCorp Settings</string>
+    <string name="android_settings">Android Settings</string>
+    <string name="phone_mode">Phone mode</string>
+    <string name="desktop_mode">Desktop (x86)</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_phone">Phone</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+    <string name="delete">Delete</string>
+    <string name="move_up">↑ Up</string>
+    <string name="move_down">↓ Down</string>
+    <string name="open">Open</string>
+    <string name="clear_slot">Clear slot</string>
+    <string name="date_time_settings">Date &amp; time settings</string>
+
+    <!-- Tile styles & kinds -->
+    <string name="style_colored">Colored (Metro)</string>
+    <string name="style_glass">Dark (Glass)</string>
+    <string name="tile_wide_2x1">Wide 2×1</string>
+    <string name="tile_tall_1x2">Tall 1×2</string>
+    <string name="tile_large_2x2">Large 2×2</string>
+    <string name="tile_square_1x1">Square 1×1</string>
+    <string name="tile_split_2x2">Grid 2×2</string>
+    <string name="tile_split_h2">2 strips (H)</string>
+    <string name="tile_split_h3">3 strips (H)</string>
+    <string name="tile_split_v2">2 strips (V)</string>
+    <string name="tile_split_v3">3 strips (V)</string>
+
+    <!-- Built-in utility titles -->
+    <string name="builtin_hub">JCorp Hub</string>
+    <string name="builtin_explorer">Apps Explorer</string>
+    <string name="builtin_notes">Notes</string>
+    <string name="builtin_calculator">Calculator</string>
+    <string name="builtin_settings">JCorp Settings</string>
+    <string name="builtin_hub_short">Hub</string>
+    <string name="builtin_explorer_short">Apps</string>
+    <string name="builtin_notes_short">Notes</string>
+    <string name="builtin_calculator_short">Calc</string>
+    <string name="builtin_settings_short">Settings</string>
+
+    <!-- Dialogs & Context Menu -->
+    <string name="username_title">Username</string>
+    <string name="pick_app_title">Select app</string>
+    <string name="tile_settings_title">Tile settings</string>
+    <string name="tile_size_and_type">Size &amp; layout</string>
+    <string name="tile_app_slots">App slots (%1$d)</string>
+    <string name="pick_app_placeholder">Select app…</string>
+    <string name="tile_color_label">Tile color (fallback / empty slots)</string>
+    <string name="builtin_module_subtitle">Built-in JCorp module</string>
+    <string name="builtin_window_subtitle">Built-in JCorp window</string>
+    <string name="pin_to_start">Pin to Start Menu</string>
+    <string name="pin_to_home">Add to Home screen</string>
+    <string name="unpin_taskbar">Unpin from taskbar</string>
+    <string name="pin_taskbar">Pin to taskbar</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+
+    <!-- Settings window -->
+    <string name="interface_mode">Interface mode</string>
+    <string name="tile_style">Tile style</string>
+    <string name="wallpaper_color">Wallpaper color</string>
+    <string name="language_label">Language</string>
+    <string name="language_system">System</string>
+    <string name="freeform_title">Freeform windows (Android x86)</string>
+    <string name="freeform_desc">Launch apps in floating windows when supported by the system</string>
+    <string name="set_default_launcher">Set as default launcher</string>
+    <string name="reset_tiles">Reset tiles</string>
+
+    <!-- Hub & Notes & Calc -->
+    <string name="stat_arch">Architecture</string>
+    <string name="stat_screen">Screen</string>
+    <string name="stat_ram">RAM (free)</string>
+    <string name="stat_battery">Battery</string>
+    <string name="stat_apps">Apps</string>
+    <string name="quick_launch_windows">Quick launch windows</string>
+    <string name="windows_on">Windows: ON</string>
+    <string name="windows_off">Windows: OFF</string>
+    <string name="notes_placeholder">Start typing a note…</string>
+    <string name="calc_error">Error</string>
+    <string name="default_notes_text">Welcome to JCorp Launcher!\n\n• Open Start Menu with the J button or Win key.\n• Right-click or long-press any tile to customize it.\n• Right-click or long-press apps to pin/unpin them on the taskbar.</string>
+
+    <!-- Toasts -->
+    <string name="toast_added_start">Added to Start Menu</string>
+    <string name="toast_added_home">Added to Home screen</string>
+    <string name="toast_layout_reset">Tile layout reset</string>
+    <string name="toast_launch_failed">Could not launch app</string>
+    <string name="toast_app_info_unavailable">App info unavailable</string>
+    <string name="toast_uninstall_unavailable">Uninstall unavailable</string>
+    <string name="toast_settings_unavailable">Settings unavailable</string>
+    <string name="toast_no_apps">No installed apps found</string>
+</resources>

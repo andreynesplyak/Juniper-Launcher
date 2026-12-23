@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">JCorp Launcher</string>
+
+    <!-- Common -->
+    <string name="hello_user">Привет, %1$s</string>
+    <string name="all_apps">Все приложения</string>
+    <string name="tiles">Плитки</string>
+    <string name="search">Поиск</string>
+    <string name="search_apps_hint">Поиск приложений…</string>
+    <string name="power_off">Питание</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <string name="add_tile">+ Добавить плитку</string>
+    <string name="settings">Настройки</string>
+    <string name="jcorp_settings">Настройки JCorp</string>
+    <string name="android_settings">Настройки Android</string>
+    <string name="phone_mode">Режим телефона</string>
+    <string name="desktop_mode">Desktop (x86)</string>
+    <string name="mode_auto">Авто</string>
+    <string name="mode_phone">Телефон</string>
+    <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="done">Готово</string>
+    <string name="delete">Удалить</string>
+    <string name="move_up">↑ Выше</string>
+    <string name="move_down">↓ Ниже</string>
+    <string name="open">Открыть</string>
+    <string name="clear_slot">Очистить слот</string>
+    <string name="date_time_settings">Настройки даты и времени</string>
+
+    <!-- Tile styles & kinds -->
+    <string name="style_colored">Цветные (Metro)</string>
+    <string name="style_glass">Тёмные (Glass)</string>
+    <string name="tile_wide_2x1">Широкая 2×1</string>
+    <string name="tile_tall_1x2">Высокая 1×2</string>
+    <string name="tile_large_2x2">Большая 2×2</string>
+    <string name="tile_square_1x1">Квадрат 1×1</string>
+    <string name="tile_split_2x2">Сетка 2×2</string>
+    <string name="tile_split_h2">2 полосы (гор.)</string>
+    <string name="tile_split_h3">3 полосы (гор.)</string>
+    <string name="tile_split_v2">2 полосы (верт.)</string>
+    <string name="tile_split_v3">3 полосы (верт.)</string>
+
+    <!-- Built-in utility titles -->
+    <string name="builtin_hub">JCorp Hub</string>
+    <string name="builtin_explorer">Проводник приложений</string>
+    <string name="builtin_notes">Заметки</string>
+    <string name="builtin_calculator">Калькулятор</string>
+    <string name="builtin_settings">Настройки JCorp</string>
+    <string name="builtin_hub_short">Hub</string>
+    <string name="builtin_explorer_short">Apps</string>
+    <string name="builtin_notes_short">Заметки</string>
+    <string name="builtin_calculator_short">Кальк.</string>
+    <string name="builtin_settings_short">Настр.</string>
+
+    <!-- Dialogs & Context Menu -->
+    <string name="username_title">Имя пользователя</string>
+    <string name="pick_app_title">Выбрать приложение</string>
+    <string name="tile_settings_title">Настройка плитки</string>
+    <string name="tile_size_and_type">Размер и тип</string>
+    <string name="tile_app_slots">Слоты приложений (%1$d)</string>
+    <string name="pick_app_placeholder">Выбрать приложение…</string>
+    <string name="tile_color_label">Цвет плитки (запасной / для пустых слотов)</string>
+    <string name="builtin_module_subtitle">Встроенный модуль JCorp</string>
+    <string name="builtin_window_subtitle">Встроенное окно JCorp</string>
+    <string name="pin_to_start">Закрепить в меню Пуск</string>
+    <string name="pin_to_home">Добавить на главный экран</string>
+    <string name="unpin_taskbar">Открепить от панели задач</string>
+    <string name="pin_taskbar">Закрепить на панели задач</string>
+    <string name="app_info">О приложении</string>
+    <string name="uninstall">Удалить</string>
+
+    <!-- Settings window -->
+    <string name="interface_mode">Режим интерфейса</string>
+    <string name="tile_style">Стиль плиток</string>
+    <string name="wallpaper_color">Цвет обоев</string>
+    <string name="language_label">Язык</string>
+    <string name="language_system">Системный</string>
+    <string name="freeform_title">Freeform-окна (Android x86)</string>
+    <string name="freeform_desc">Запускать приложения в плавающих окнах, если поддерживается системой</string>
+    <string name="set_default_launcher">Сделать лаунчером по умолчанию</string>
+    <string name="reset_tiles">Сбросить плитки</string>
+
+    <!-- Hub & Notes & Calc -->
+    <string name="stat_arch">Архитектура</string>
+    <string name="stat_screen">Экран</string>
+    <string name="stat_ram">ОЗУ (своб.)</string>
+    <string name="stat_battery">Батарея</string>
+    <string name="stat_apps">Приложения</string>
+    <string name="quick_launch_windows">Быстрый запуск окон</string>
+    <string name="windows_on">Окна: ВКЛ</string>
+    <string name="windows_off">Окна: ВЫКЛ</string>
+    <string name="notes_placeholder">Начните вводить заметку…</string>
+    <string name="calc_error">Ошибка</string>
+    <string name="default_notes_text">Добро пожаловать в JCorp Launcher!\n\n• Открывайте меню Пуск кнопкой J или клавишей Win.\n• ПКМ или долгое нажатие по плитке — настройка сетки.\n• ПКМ или долгое нажатие по приложению — закрепление на панели задач.</string>
+
+    <!-- Toasts -->
+    <string name="toast_added_start">Добавлено в меню Пуск</string>
+    <string name="toast_added_home">Добавлено на главный экран</string>
+    <string name="toast_layout_reset">Сетка плиток сброшена</string>
+    <string name="toast_launch_failed">Не удалось запустить приложение</string>
+    <string name="toast_app_info_unavailable">Информация о приложении недоступна</string>
+    <string name="toast_uninstall_unavailable">Удаление недоступно</string>
+    <string name="toast_settings_unavailable">Настройки недоступны</string>
+    <string name="toast_no_apps">Установленных приложений не найдено</string>
+</resources>

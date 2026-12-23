@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">JCorp Launcher</string>
+
+    <!-- Common -->
+    <string name="hello_user">Прывітанне, %1$s</string>
+    <string name="all_apps">Усе праграмы</string>
+    <string name="tiles">Пліткі</string>
+    <string name="search">Пошук</string>
+    <string name="search_apps_hint">Пошук праграм…</string>
+    <string name="power_off">Жыўленне</string>
+    <string name="nothing_found">Нічога не знойдзена</string>
+    <string name="add_tile">+ Дадаць плітку</string>
+    <string name="settings">Налады</string>
+    <string name="jcorp_settings">Налады JCorp</string>
+    <string name="android_settings">Налады Android</string>
+    <string name="phone_mode">Рэжым тэлефона</string>
+    <string name="desktop_mode">Desktop (x86)</string>
+    <string name="mode_auto">Аўта</string>
+    <string name="mode_phone">Тэлефон</string>
+    <string name="cancel">Адмена</string>
+    <string name="save">Захаваць</string>
+    <string name="done">Гатова</string>
+    <string name="delete">Выдаліць</string>
+    <string name="move_up">↑ Вышэй</string>
+    <string name="move_down">↓ Ніжэй</string>
+    <string name="open">Адкрыць</string>
+    <string name="clear_slot">Ачысціць слот</string>
+    <string name="date_time_settings">Налады даты і часу</string>
+
+    <!-- Tile styles & kinds -->
+    <string name="style_colored">Каляровыя (Metro)</string>
+    <string name="style_glass">Цёмныя (Glass)</string>
+    <string name="tile_wide_2x1">Шырокая 2×1</string>
+    <string name="tile_tall_1x2">Высокая 1×2</string>
+    <string name="tile_large_2x2">Вялікая 2×2</string>
+    <string name="tile_square_1x1">Квадрат 1×1</string>
+    <string name="tile_split_2x2">Сетка 2×2</string>
+    <string name="tile_split_h2">2 палосы (гар.)</string>
+    <string name="tile_split_h3">3 палосы (гар.)</string>
+    <string name="tile_split_v2">2 палосы (верт.)</string>
+    <string name="tile_split_v3">3 палосы (верт.)</string>
+
+    <!-- Built-in utility titles -->
+    <string name="builtin_hub">JCorp Hub</string>
+    <string name="builtin_explorer">Праваднік праграм</string>
+    <string name="builtin_notes">Нататкі</string>
+    <string name="builtin_calculator">Калькулятар</string>
+    <string name="builtin_settings">Налады JCorp</string>
+    <string name="builtin_hub_short">Hub</string>
+    <string name="builtin_explorer_short">Прагр.</string>
+    <string name="builtin_notes_short">Нататкі</string>
+    <string name="builtin_calculator_short">Кальк.</string>
+    <string name="builtin_settings_short">Налады</string>
+
+    <!-- Dialogs & Context Menu -->
+    <string name="username_title">Імя карыстальніка</string>
+    <string name="pick_app_title">Выбраць праграму</string>
+    <string name="tile_settings_title">Налада пліткі</string>
+    <string name="tile_size_and_type">Памер і тып</string>
+    <string name="tile_app_slots">Слоты праграм (%1$d)</string>
+    <string name="pick_app_placeholder">Выбраць праграму…</string>
+    <string name="tile_color_label">Колер пліткі (запасны / для пустых слотаў)</string>
+    <string name="builtin_module_subtitle">Убудаваны модуль JCorp</string>
+    <string name="builtin_window_subtitle">Убудаванае акно JCorp</string>
+    <string name="pin_to_start">Замацаваць у меню Пуск</string>
+    <string name="pin_to_home">Дадаць на галоўны экран</string>
+    <string name="unpin_taskbar">Адмацаваць ад панэлі задач</string>
+    <string name="pin_taskbar">Замацаваць на панэлі задач</string>
+    <string name="app_info">Пра праграму</string>
+    <string name="uninstall">Выдаліць</string>
+
+    <!-- Settings window -->
+    <string name="interface_mode">Рэжым інтэрфейсу</string>
+    <string name="tile_style">Стыль плітак</string>
+    <string name="wallpaper_color">Колер шпалер</string>
+    <string name="language_label">Мова</string>
+    <string name="language_system">Сістэмная</string>
+    <string name="freeform_title">Freeform-вокны (Android x86)</string>
+    <string name="freeform_desc">Запускаць праграмы ў плаваючых вокнах, калі падтрымліваецца сістэмай</string>
+    <string name="set_default_launcher">Зрабіць лаўнчарам па змаўчанні</string>
+    <string name="reset_tiles">Скінуць пліткі</string>
+
+    <!-- Hub & Notes & Calc -->
+    <string name="stat_arch">Архітэктура</string>
+    <string name="stat_screen">Экран</string>
+    <string name="stat_ram">АЗП (вольн.)</string>
+    <string name="stat_battery">Батарэя</string>
+    <string name="stat_apps">Праграмы</string>
+    <string name="quick_launch_windows">Хуткі запуск вокнаў</string>
+    <string name="windows_on">Вокны: УКЛ</string>
+    <string name="windows_off">Вокны: ВЫКЛ</string>
+    <string name="notes_placeholder">Пачніце ўводзіць нататку…</string>
+    <string name="calc_error">Памылка</string>
+    <string name="default_notes_text">Сардэчна запрашаем у JCorp Launcher!\n\n• Адкрывайце меню Пуск кнопкай J або клавішай Win.\n• ПКМ або доўгае націсканне па плітцы — налада сеткі.\n• ПКМ або доўгае націсканне па праграме — замацаванне на панэлі задач.</string>
+
+    <!-- Toasts -->
+    <string name="toast_added_start">Дададзена ў меню Пуск</string>
+    <string name="toast_added_home">Дададзена на галоўны экран</string>
+    <string name="toast_layout_reset">Сетка плітак скінута</string>
+    <string name="toast_launch_failed">Не ўдалося запусціць праграму</string>
+    <string name="toast_app_info_unavailable">Інфармацыя пра праграму недаступная</string>
+    <string name="toast_uninstall_unavailable">Выдаленне недаступна</string>
+    <string name="toast_settings_unavailable">Налады недаступныя</string>
+    <string name="toast_no_apps">Усталяваных праграм не знойдзена</string>
+</resources>
