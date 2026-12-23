@@ -22,13 +22,13 @@ enum class LauncherMode(@param:StringRes val labelRes: Int) {
     DESKTOP(R.string.desktop_mode)
 }
 
-enum class WallpaperAccent(val label: String, val primary: Color, val secondary: Color) {
-    ELECTRIC_BLUE("JCorp Blue", Color(0xFF001BE0), Color(0xFF0013B8)),
-    EMERALD("Metro Green", Color(0xFF00B84D), Color(0xFF008A38)),
-    CYAN("Cyber Cyan", Color(0xFF0099CC), Color(0xFF006699)),
-    VIOLET("Neon Violet", Color(0xFF6618E0), Color(0xFF420AA8)),
-    CRIMSON("Crimson", Color(0xFFD01030), Color(0xFF900A20)),
-    GRAPHITE("Graphite", Color(0xFF283040), Color(0xFF1A202B))
+enum class WallpaperAccent(@param:StringRes val labelRes: Int, val primary: Color, val secondary: Color) {
+    ELECTRIC_BLUE(R.string.wallpaper_blue, Color(0xFF001BE0), Color(0xFF0013B8)),
+    EMERALD(R.string.wallpaper_green, Color(0xFF00B84D), Color(0xFF008A38)),
+    CYAN(R.string.wallpaper_cyan, Color(0xFF0099CC), Color(0xFF006699)),
+    VIOLET(R.string.wallpaper_violet, Color(0xFF6618E0), Color(0xFF420AA8)),
+    CRIMSON(R.string.wallpaper_crimson, Color(0xFFD01030), Color(0xFF900A20)),
+    GRAPHITE(R.string.wallpaper_graphite, Color(0xFF283040), Color(0xFF1A202B))
 }
 
 enum class TileStyle(@param:StringRes val labelRes: Int) {
