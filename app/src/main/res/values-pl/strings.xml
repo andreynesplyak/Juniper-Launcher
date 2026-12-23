@@ -73,6 +73,12 @@
     <string name="interface_mode">Tryb interfejsu</string>
     <string name="tile_style">Styl kafelków</string>
     <string name="wallpaper_color">Kolor tapety</string>
+    <string name="wallpaper_blue">Niebieski JCorp</string>
+    <string name="wallpaper_green">Szmaragdowy Metro</string>
+    <string name="wallpaper_cyan">Cybernetyczny cyjan</string>
+    <string name="wallpaper_violet">Neonowy fiolet</string>
+    <string name="wallpaper_crimson">Karmazynowy</string>
+    <string name="wallpaper_graphite">Grafitowy</string>
     <string name="language_label">Język</string>
     <string name="language_system">Systemowy</string>
     <string name="freeform_title">Okna freeform (Android x86)</string>

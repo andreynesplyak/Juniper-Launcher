@@ -73,6 +73,12 @@
     <string name="interface_mode">Interface mode</string>
     <string name="tile_style">Tile style</string>
     <string name="wallpaper_color">Wallpaper color</string>
+    <string name="wallpaper_blue">JCorp Blue</string>
+    <string name="wallpaper_green">Metro Green</string>
+    <string name="wallpaper_cyan">Cyber Cyan</string>
+    <string name="wallpaper_violet">Neon Violet</string>
+    <string name="wallpaper_crimson">Crimson</string>
+    <string name="wallpaper_graphite">Graphite</string>
     <string name="language_label">Language</string>
     <string name="language_system">System</string>
     <string name="freeform_title">Freeform windows (Android x86)</string>

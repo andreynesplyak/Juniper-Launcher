@@ -73,6 +73,12 @@
     <string name="interface_mode">Режим интерфейса</string>
     <string name="tile_style">Стиль плиток</string>
     <string name="wallpaper_color">Цвет обоев</string>
+    <string name="wallpaper_blue">Синий JCorp</string>
+    <string name="wallpaper_green">Изумрудный Metro</string>
+    <string name="wallpaper_cyan">Кибер-циан</string>
+    <string name="wallpaper_violet">Неоновый фиолетовый</string>
+    <string name="wallpaper_crimson">Багровый</string>
+    <string name="wallpaper_graphite">Графитовый</string>
     <string name="language_label">Язык</string>
     <string name="language_system">Системный</string>
     <string name="freeform_title">Freeform-окна (Android x86)</string>

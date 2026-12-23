@@ -73,6 +73,12 @@
     <string name="interface_mode">Интерфейс режимі</string>
     <string name="tile_style">Плитка стилі</string>
     <string name="wallpaper_color">Түсқағаз түсі</string>
+    <string name="wallpaper_blue">JCorp Көк</string>
+    <string name="wallpaper_green">Metro Жасыл</string>
+    <string name="wallpaper_cyan">Кибер Циан</string>
+    <string name="wallpaper_violet">Неон Күлгін</string>
+    <string name="wallpaper_crimson">Қанық Қызыл</string>
+    <string name="wallpaper_graphite">Графит</string>
     <string name="language_label">Тіл</string>
     <string name="language_system">Жүйелік</string>
     <string name="freeform_title">Freeform терезелер (Android x86)</string>
