@@ -716,16 +716,15 @@ private fun SingleTileSlot(
         alpha = animatedBg.alpha
     )
 
-    // Animated Sheen Highlight Sweep for extra glossy depth
-    val infiniteTransition = rememberInfiniteTransition(label = "tileSheen")
-    val sheenProgress by infiniteTransition.animateFloat(
-        initialValue = -0.6f,
-        targetValue = 1.6f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 2800, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "sheenFloat"
+    // Optimized sheen highlight alpha for hover and press (zero background CPU drain on idle)
+    val sheenAlpha by animateFloatAsState(
+        targetValue = when {
+            isPressed -> 0.22f
+            isHovered -> 0.14f
+            else -> 0f
+        },
+        animationSpec = tween(durationMillis = 160),
+        label = "sheenAlpha"
     )
 
     Box(
@@ -791,18 +790,16 @@ private fun SingleTileSlot(
         }
 
         // Glossy Sheen Overlay when Hovered or Pressed
-        if (isHovered || isPressed) {
+        if (sheenAlpha > 0f) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                val sheenX = size.width * sheenProgress
                 drawRect(
                     brush = Brush.linearGradient(
                         colors = listOf(
-                            Color.Transparent,
-                            Color.White.copy(alpha = if (isPressed) 0.22f else 0.12f),
+                            Color.White.copy(alpha = sheenAlpha),
                             Color.Transparent
                         ),
-                        start = Offset(sheenX - size.width * 0.3f, 0f),
-                        end = Offset(sheenX + size.width * 0.3f, size.height)
+                        start = Offset(0f, 0f),
+                        end = Offset(size.width, size.height)
                     )
                 )
             }
