@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Pure black Metro background -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M0,0H320V180H0Z" />
+
+    <!-- Iconic sweeping JCorp electric blue arcs -->
+    <path
+        android:fillColor="#001BE0"
+        android:pathData="M0,0H195C152,55 110,96 0,126Z" />
+    <path
+        android:fillColor="#0013B8"
+        android:pathData="M320,180H145C192,130 236,92 320,64Z" />
+
+    <!-- Sharp Metro JCorp tile cluster on the left -->
+    <path
+        android:fillColor="#00C853"
+        android:pathData="M56,52H94V90H56Z" />
+    <path
+        android:fillColor="#64DD17"
+        android:pathData="M99,52H137V90H99Z" />
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M56,95H94V133H56Z" />
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M99,95H137V133H99Z" />
+
+    <!-- Crisp geometric 'J' emblem inside the cluster -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M88,66H105V106C105,116 99,122 89,122C80,122 74,117 72,109L81,106C82,110 85,113 89,113C93,113 96,110 96,105V75H88Z" />
+
+    <!-- Wordmark accent bars (JCorp) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M158,76H268V84H158Z" />
+    <path
+        android:fillColor="#B3D0D0D0"
+        android:pathData="M158,92H238V98H158Z" />
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M158,108H202V114H158Z" />
+</vector>

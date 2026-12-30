@@ -24,25 +24,21 @@ import kotlin.math.max
 class AppRepository(private val context: Context) {
 
     private val iconCache = ConcurrentHashMap<String, ImageBitmap>()
+    private val bannerCache = ConcurrentHashMap<String, ImageBitmap>()
     private val accentCache = ConcurrentHashMap<String, Long>()
     private val pm: PackageManager = context.packageManager
 
     suspend fun loadInstalledApps(): List<AppInfo> = withContext(Dispatchers.IO) {
-        val intent = Intent(Intent.ACTION_MAIN).apply {
+        val standardIntent = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_LAUNCHER)
         }
-        val resolveInfos = try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.queryIntentActivities(
-                    intent,
-                    PackageManager.ResolveInfoFlags.of(0L)
-                )
-            } else {
-                @Suppress("DEPRECATION")
-                pm.queryIntentActivities(intent, 0)
-            }
-        } catch (_: Exception) {
-            emptyList()
+        val leanbackIntent = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+        }
+
+        val resolveInfos = buildList {
+            addAll(queryActivities(standardIntent))
+            addAll(queryActivities(leanbackIntent))
         }
 
         val ownPackage = context.packageName
@@ -70,6 +66,21 @@ class AppRepository(private val context: Context) {
                 null
             }
 
+            val bannerBitmap = bannerCache[pkg] ?: try {
+                val bannerDrawable = info.activityInfo?.loadBanner(pm)
+                    ?: pm.getApplicationBanner(pkg)
+                if (bannerDrawable != null) {
+                    val bmp = drawableToBannerBitmap(bannerDrawable, 320, 180)
+                    val img = bmp.asImageBitmap()
+                    bannerCache[pkg] = img
+                    img
+                } else {
+                    null
+                }
+            } catch (_: Exception) {
+                null
+            }
+
             val accent = accentCache[pkg] ?: fallbackColorForPackage(pkg)
 
             loaded.add(
@@ -77,6 +88,7 @@ class AppRepository(private val context: Context) {
                     packageName = pkg,
                     label = label,
                     icon = iconBitmap,
+                    banner = bannerBitmap,
                     accentColor = accent,
                     isBuiltIn = false
                 )
@@ -87,8 +99,23 @@ class AppRepository(private val context: Context) {
         loaded
     }
 
+    private fun queryActivities(intent: Intent) = try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            pm.queryIntentActivities(
+                intent,
+                PackageManager.ResolveInfoFlags.of(0L)
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            pm.queryIntentActivities(intent, 0)
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
+
     fun clearCacheForPackage(packageName: String) {
         iconCache.remove(packageName)
+        bannerCache.remove(packageName)
         accentCache.remove(packageName)
     }
 
@@ -97,7 +124,9 @@ class AppRepository(private val context: Context) {
         useFreeform: Boolean,
         windowIndex: Int = 0
     ): Boolean {
-        val launchIntent = pm.getLaunchIntentForPackage(packageName) ?: return false
+        val launchIntent = pm.getLaunchIntentForPackage(packageName)
+            ?: pm.getLeanbackLaunchIntentForPackage(packageName)
+            ?: return false
         launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
         return try {

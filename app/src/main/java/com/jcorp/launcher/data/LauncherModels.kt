@@ -19,7 +19,11 @@ enum class AppLanguage(val tag: String, val nativeName: String) {
 enum class LauncherMode(@param:StringRes val labelRes: Int) {
     AUTO(R.string.mode_auto),
     PHONE(R.string.mode_phone),
-    DESKTOP(R.string.desktop_mode)
+    DESKTOP(R.string.desktop_mode),
+    WEAR(R.string.mode_wear),
+    TV(R.string.mode_tv),
+    CAR(R.string.mode_car),
+    XR(R.string.mode_xr)
 }
 
 enum class WallpaperAccent(@param:StringRes val labelRes: Int, val primary: Color, val secondary: Color) {
@@ -80,6 +84,7 @@ data class AppInfo(
     val packageName: String,
     val label: String,
     val icon: ImageBitmap? = null,
+    val banner: ImageBitmap? = null,
     val accentColor: Long? = null,
     val isBuiltIn: Boolean = false,
     val builtInType: BuiltInWindowType? = null
