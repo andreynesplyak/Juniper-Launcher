@@ -546,21 +546,36 @@ private fun SettingsWindowContent(
         }
 
         Text(stringResource(R.string.interface_mode), color = Color.White.copy(alpha = 0.72f), fontSize = 12.sp)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
             LauncherMode.entries.forEach { mode ->
                 val selected = settings.mode == mode
                 Box(
                     modifier = Modifier
-                        .weight(1f)
                         .background(if (selected) Color(0xFF001BE0) else Color(0xFF222222))
                         .border(1.dp, if (selected) Color.White else Color(0xFF444444))
                         .clickable { onModeChange(mode) }
-                        .padding(vertical = 8.dp),
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(stringResource(mode.labelRes), color = Color.White, fontSize = 12.sp, maxLines = 1)
                 }
             }
+        }
+        if (settings.mode == LauncherMode.AUTO) {
+            val context = LocalContext.current
+            val config = LocalConfiguration.current
+            val detected = remember(config) {
+                com.jcorp.launcher.data.FormFactor.detectDeviceMode(context, config)
+            }
+            Text(
+                text = stringResource(R.string.mode_auto_detected, stringResource(detected.labelRes)),
+                color = Color(0xFF00E676),
+                fontSize = 11.sp
+            )
         }
 
         Text(stringResource(R.string.tile_style), color = Color.White.copy(alpha = 0.72f), fontSize = 12.sp)
