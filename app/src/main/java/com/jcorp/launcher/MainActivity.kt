@@ -9,6 +9,7 @@ import android.graphics.Color as AndroidColor
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -43,16 +44,21 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.jcorp.launcher.data.AppInfo
 import com.jcorp.launcher.data.AppLanguage
 import com.jcorp.launcher.data.BuiltInWindowType
+import com.jcorp.launcher.data.FormFactor
 import com.jcorp.launcher.data.LauncherMode
 import com.jcorp.launcher.data.LauncherSettings
 import com.jcorp.launcher.data.LauncherStore
 import com.jcorp.launcher.ui.LauncherViewModel
+import com.jcorp.launcher.ui.car.CarHomeScreen
 import com.jcorp.launcher.ui.desktop.BuiltInWindowContent
 import com.jcorp.launcher.ui.desktop.DesktopScreen
 import com.jcorp.launcher.ui.phone.AllAppsScreen
 import com.jcorp.launcher.ui.phone.PhoneBuiltInModal
 import com.jcorp.launcher.ui.phone.PhoneHomeScreen
 import com.jcorp.launcher.ui.theme.JCorpLauncherTheme
+import com.jcorp.launcher.ui.tv.TvHomeScreen
+import com.jcorp.launcher.ui.wear.WearHomeScreen
+import com.jcorp.launcher.ui.xr.XrHomeScreen
 import java.util.Locale
 
 /**
@@ -82,6 +88,12 @@ class MainActivity : ComponentActivity() {
         )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isNavigationBarContrastEnforced = false
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            }
         }
 
         // Register package receiver to dynamically refresh app list on package changes
@@ -121,180 +133,265 @@ class MainActivity : ComponentActivity() {
             ) {
                 JCorpLauncherTheme {
                     val config = localizedPair.second
-                    // Determine runtime layout mode: Desktop vs. Phone based on user settings and screen dimension heuristics
-                    val isDesktopMode = when (state.settings.mode) {
-                        LauncherMode.DESKTOP -> true
-                        LauncherMode.PHONE -> false
-                        LauncherMode.AUTO -> {
-                            val isLandscape = config.orientation == Configuration.ORIENTATION_LANDSCAPE
-                            config.screenWidthDp >= 720 || (isLandscape && config.screenWidthDp >= 600)
-                        }
+                    val effectiveMode = remember(state.settings.mode, config, baseContext) {
+                        FormFactor.resolveEffectiveMode(baseContext, config, state.settings.mode)
                     }
 
-                    var activePhoneModal by remember { mutableStateOf<BuiltInWindowType?>(null) }
+                    var activeBuiltInModal by remember { mutableStateOf<BuiltInWindowType?>(null) }
 
-                    // Intercept system Back button to handle UI navigation hierarchy (modals -> all apps -> start menu)
+                    // Intercept system Back button to handle UI navigation hierarchy
                     BackHandler(
-                        enabled = activePhoneModal != null || state.showPhoneAllApps || state.isStartMenuOpen
+                        enabled = activeBuiltInModal != null || state.showPhoneAllApps || state.isStartMenuOpen
                     ) {
                         when {
-                            activePhoneModal != null -> activePhoneModal = null
+                            activeBuiltInModal != null -> activeBuiltInModal = null
                             state.showStartMenuAllApps -> viewModel.toggleStartMenuAllApps(false)
                             state.isStartMenuOpen -> viewModel.closeStartMenu()
                             state.showPhoneAllApps -> viewModel.closePhoneAllApps()
                         }
                     }
 
-                    // Animate smooth 3D depth zoom transition when switching between Desktop and Phone layout modes
-                    AnimatedContent(
-                        targetState = isDesktopMode,
-                        transitionSpec = {
-                            if (targetState) {
-                                (fadeIn(tween(320)) + scaleIn(initialScale = 0.88f, transformOrigin = TransformOrigin(0.5f, 0.5f))) togetherWith
-                                    (fadeOut(tween(240)) + scaleOut(targetScale = 1.08f, transformOrigin = TransformOrigin(0.5f, 0.5f)))
-                            } else {
-                                (fadeIn(tween(320)) + scaleIn(initialScale = 1.08f, transformOrigin = TransformOrigin(0.5f, 0.5f))) togetherWith
-                                    (fadeOut(tween(240)) + scaleOut(targetScale = 0.88f, transformOrigin = TransformOrigin(0.5f, 0.5f)))
-                            }
-                        },
-                        label = "modeTransition"
-                    ) { desktop ->
-                        if (desktop) {
-                            // Render Desktop multi-window & taskbar layout
-                            DesktopScreen(
+                    // Shared helper for displaying built-in tools/settings modal on Phone/Wear/TV/Car
+                    val modalOverlay: @Composable (BuiltInWindowType, Boolean) -> Unit = { modalType, isDesktopLike ->
+                        PhoneBuiltInModal(
+                            type = modalType,
+                            onClose = { activeBuiltInModal = null }
+                        ) {
+                            BuiltInWindowContent(
+                                type = modalType,
                                 settings = state.settings,
                                 allApps = state.installedApps,
-                                appMap = state.appMap,
-                                startMenuTiles = state.startMenuTiles,
-                                pinnedTaskbar = state.pinnedTaskbar,
-                                recentLaunchedApps = state.recentLaunchedApps,
-                                isStartMenuOpen = state.isStartMenuOpen,
-                                showStartMenuAllApps = state.showStartMenuAllApps,
-                                searchQuery = state.searchQuery,
-                                windows = state.desktopWindows,
-                                activeWindowId = state.activeWindowId,
-                                onToggleStartMenu = viewModel::toggleStartMenu,
-                                onCloseStartMenu = viewModel::closeStartMenu,
-                                onToggleStartMenuAllApps = viewModel::toggleStartMenuAllApps,
-                                onSearchChange = viewModel::updateSearchQuery,
-                                onLaunchItem = { pkg -> viewModel.launchItem(pkg, isDesktopMode = true) },
-                                onTaskbarItemClick = { pkg -> viewModel.onTaskbarItemClick(pkg, isDesktopMode = true) },
-                                onOpenWindow = viewModel::openBuiltInWindow,
-                                onFocusWindow = viewModel::focusWindow,
-                                onMoveWindow = viewModel::moveWindow,
-                                onResizeWindow = viewModel::resizeWindow,
-                                onMinimizeWindow = viewModel::minimizeWindow,
-                                onToggleMaximizeWindow = viewModel::toggleMaximizeWindow,
-                                onCloseWindow = viewModel::closeWindow,
-                                onUpdateTile = { tile -> viewModel.updateTile(isDesktop = true, updated = tile) },
-                                onMoveTile = { id, delta -> viewModel.moveTile(isDesktop = true, tileId = id, delta = delta) },
-                                onDeleteTile = { id -> viewModel.deleteTile(isDesktop = true, tileId = id) },
-                                onAddTileForApp = { pkg -> viewModel.addTileForApp(isDesktop = true, packageName = pkg) },
-                                onTogglePinTaskbar = viewModel::togglePinTaskbar,
-                                onAppInfo = viewModel::openAppInfo,
-                                onUninstall = viewModel::requestUninstall,
+                                onOpenWindow = { activeBuiltInModal = it },
+                                onLaunchApp = { app ->
+                                    val builtIn = app.builtInType
+                                    if (builtIn != null) activeBuiltInModal = builtIn
+                                    else viewModel.launchItem(app.packageName, isDesktopMode = isDesktopLike)
+                                },
                                 onNotesChange = viewModel::updateNotes,
                                 onUsernameChange = viewModel::updateUsername,
-                                onModeChange = viewModel::updateMode,
+                                onModeChange = { newMode ->
+                                    viewModel.updateMode(newMode)
+                                    activeBuiltInModal = null
+                                },
                                 onLanguageChange = viewModel::updateLanguage,
                                 onWallpaperAccentChange = viewModel::updateWallpaperAccent,
                                 onTileStyleChange = viewModel::updateTileStyle,
                                 onFreeformChange = viewModel::updateFreeformLaunch,
                                 onResetLayouts = viewModel::resetLayouts,
                                 onOpenSystemSettings = viewModel::openSystemSettings,
-                                onSetDefaultLauncher = viewModel::openDefaultLauncherChooser,
-                                modifier = Modifier.fillMaxSize()
+                                onSetDefaultLauncher = viewModel::openDefaultLauncherChooser
                             )
-                        } else {
-                            // Render Phone Metro grid / drawer / modal views
-                            val phoneScreen = when {
-                                activePhoneModal != null -> 2
-                                state.showPhoneAllApps -> 1
-                                else -> 0
+                        }
+                    }
+
+                    // Animate smooth depth zoom transition when switching between form-factor modes
+                    AnimatedContent(
+                        targetState = effectiveMode,
+                        transitionSpec = {
+                            (fadeIn(tween(300)) + scaleIn(initialScale = 0.92f, transformOrigin = TransformOrigin(0.5f, 0.5f))) togetherWith
+                                (fadeOut(tween(220)) + scaleOut(targetScale = 1.04f, transformOrigin = TransformOrigin(0.5f, 0.5f)))
+                        },
+                        label = "modeTransition"
+                    ) { mode ->
+                        when (mode) {
+                            LauncherMode.DESKTOP -> {
+                                DesktopScreen(
+                                    settings = state.settings,
+                                    allApps = state.installedApps,
+                                    appMap = state.appMap,
+                                    startMenuTiles = state.startMenuTiles,
+                                    pinnedTaskbar = state.pinnedTaskbar,
+                                    recentLaunchedApps = state.recentLaunchedApps,
+                                    isStartMenuOpen = state.isStartMenuOpen,
+                                    showStartMenuAllApps = state.showStartMenuAllApps,
+                                    searchQuery = state.searchQuery,
+                                    windows = state.desktopWindows,
+                                    activeWindowId = state.activeWindowId,
+                                    onToggleStartMenu = viewModel::toggleStartMenu,
+                                    onCloseStartMenu = viewModel::closeStartMenu,
+                                    onToggleStartMenuAllApps = viewModel::toggleStartMenuAllApps,
+                                    onSearchChange = viewModel::updateSearchQuery,
+                                    onLaunchItem = { pkg -> viewModel.launchItem(pkg, isDesktopMode = true) },
+                                    onTaskbarItemClick = { pkg -> viewModel.onTaskbarItemClick(pkg, isDesktopMode = true) },
+                                    onOpenWindow = viewModel::openBuiltInWindow,
+                                    onFocusWindow = viewModel::focusWindow,
+                                    onMoveWindow = viewModel::moveWindow,
+                                    onResizeWindow = viewModel::resizeWindow,
+                                    onMinimizeWindow = viewModel::minimizeWindow,
+                                    onToggleMaximizeWindow = viewModel::toggleMaximizeWindow,
+                                    onCloseWindow = viewModel::closeWindow,
+                                    onUpdateTile = { tile -> viewModel.updateTile(isDesktop = true, updated = tile) },
+                                    onMoveTile = { id, delta -> viewModel.moveTile(isDesktop = true, tileId = id, delta = delta) },
+                                    onDeleteTile = { id -> viewModel.deleteTile(isDesktop = true, tileId = id) },
+                                    onAddTileForApp = { pkg -> viewModel.addTileForApp(isDesktop = true, packageName = pkg) },
+                                    onTogglePinTaskbar = viewModel::togglePinTaskbar,
+                                    onAppInfo = viewModel::openAppInfo,
+                                    onUninstall = viewModel::requestUninstall,
+                                    onNotesChange = viewModel::updateNotes,
+                                    onUsernameChange = viewModel::updateUsername,
+                                    onModeChange = viewModel::updateMode,
+                                    onLanguageChange = viewModel::updateLanguage,
+                                    onWallpaperAccentChange = viewModel::updateWallpaperAccent,
+                                    onTileStyleChange = viewModel::updateTileStyle,
+                                    onFreeformChange = viewModel::updateFreeformLaunch,
+                                    onResetLayouts = viewModel::resetLayouts,
+                                    onOpenSystemSettings = viewModel::openSystemSettings,
+                                    onSetDefaultLauncher = viewModel::openDefaultLauncherChooser,
+                                    modifier = Modifier.fillMaxSize()
+                                )
                             }
-                            AnimatedContent(
-                                targetState = phoneScreen,
-                                transitionSpec = {
-                                    if (targetState > initialState) {
-                                        (slideInVertically(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)) { it / 6 } +
-                                            scaleIn(initialScale = 0.92f) + fadeIn(tween(220))) togetherWith
-                                            (scaleOut(targetScale = 1.04f) + fadeOut(tween(180)))
-                                    } else {
-                                        (scaleIn(initialScale = 1.04f) + fadeIn(tween(200))) togetherWith
-                                            (slideOutVertically(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)) { it / 6 } +
-                                                scaleOut(targetScale = 0.92f) + fadeOut(tween(180)))
-                                    }
-                                },
-                                label = "phoneScreenTransition"
-                            ) { screen ->
-                                when (screen) {
-                                    2 -> {
-                                        // Built-in settings / utility modal dialog in Phone mode
-                                        val modalType = activePhoneModal ?: BuiltInWindowType.SETTINGS
-                                        PhoneBuiltInModal(
-                                            type = modalType,
-                                            onClose = { activePhoneModal = null }
-                                        ) {
-                                            BuiltInWindowContent(
-                                                type = modalType,
-                                                settings = state.settings,
-                                                allApps = state.installedApps,
-                                                onOpenWindow = { activePhoneModal = it },
-                                                onLaunchApp = { app ->
-                                                    val builtIn = app.builtInType
-                                                    if (builtIn != null) activePhoneModal = builtIn
-                                                    else viewModel.launchItem(app.packageName, isDesktopMode = false)
-                                                },
-                                                onNotesChange = viewModel::updateNotes,
-                                                onUsernameChange = viewModel::updateUsername,
-                                                onModeChange = viewModel::updateMode,
-                                                onLanguageChange = viewModel::updateLanguage,
-                                                onWallpaperAccentChange = viewModel::updateWallpaperAccent,
-                                                onTileStyleChange = viewModel::updateTileStyle,
-                                                onFreeformChange = viewModel::updateFreeformLaunch,
-                                                onResetLayouts = viewModel::resetLayouts,
-                                                onOpenSystemSettings = viewModel::openSystemSettings,
-                                                onSetDefaultLauncher = viewModel::openDefaultLauncherChooser
+
+                            LauncherMode.WEAR -> {
+                                val modal = activeBuiltInModal
+                                if (modal != null) {
+                                    modalOverlay(modal, false)
+                                } else {
+                                    WearHomeScreen(
+                                        settings = state.settings,
+                                        allApps = state.installedApps,
+                                        pinnedPackages = state.pinnedTaskbar,
+                                        onLaunchApp = { pkg -> viewModel.launchItem(pkg, isDesktopMode = false) },
+                                        onTogglePin = viewModel::togglePinTaskbar,
+                                        onOpenBuiltIn = { activeBuiltInModal = it },
+                                        onAppInfo = viewModel::openAppInfo,
+                                        onUninstall = viewModel::requestUninstall,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+
+                            LauncherMode.TV -> {
+                                val modal = activeBuiltInModal
+                                if (modal != null) {
+                                    modalOverlay(modal, false)
+                                } else {
+                                    TvHomeScreen(
+                                        settings = state.settings,
+                                        allApps = state.installedApps,
+                                        pinnedPackages = state.pinnedTaskbar,
+                                        searchQuery = state.searchQuery,
+                                        onSearchChange = viewModel::updateSearchQuery,
+                                        onLaunchApp = { pkg -> viewModel.launchItem(pkg, isDesktopMode = false) },
+                                        onTogglePin = viewModel::togglePinTaskbar,
+                                        onOpenBuiltIn = { activeBuiltInModal = it },
+                                        onAppInfo = viewModel::openAppInfo,
+                                        onUninstall = viewModel::requestUninstall,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+
+                            LauncherMode.CAR -> {
+                                val modal = activeBuiltInModal
+                                if (modal != null) {
+                                    modalOverlay(modal, false)
+                                } else {
+                                    CarHomeScreen(
+                                        settings = state.settings,
+                                        allApps = state.installedApps,
+                                        pinnedPackages = state.pinnedTaskbar,
+                                        onLaunchApp = { pkg -> viewModel.launchItem(pkg, isDesktopMode = false) },
+                                        onTogglePin = viewModel::togglePinTaskbar,
+                                        onOpenBuiltIn = { activeBuiltInModal = it },
+                                        onAppInfo = viewModel::openAppInfo,
+                                        onUninstall = viewModel::requestUninstall,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                }
+                            }
+
+                            LauncherMode.XR -> {
+                                XrHomeScreen(
+                                    settings = state.settings,
+                                    allApps = state.installedApps,
+                                    appMap = state.appMap,
+                                    tiles = state.startMenuTiles,
+                                    pinnedDock = state.pinnedTaskbar,
+                                    recentApps = state.recentLaunchedApps,
+                                    searchQuery = state.searchQuery,
+                                    onSearchChange = viewModel::updateSearchQuery,
+                                    onLaunchItem = { pkg -> viewModel.launchItem(pkg, isDesktopMode = true) },
+                                    onUpdateTile = { tile -> viewModel.updateTile(isDesktop = true, updated = tile) },
+                                    onMoveTile = { id, delta -> viewModel.moveTile(isDesktop = true, tileId = id, delta = delta) },
+                                    onDeleteTile = { id -> viewModel.deleteTile(isDesktop = true, tileId = id) },
+                                    onAddTileForApp = { pkg -> viewModel.addTileForApp(isDesktop = true, packageName = pkg) },
+                                    onTogglePinDock = viewModel::togglePinTaskbar,
+                                    onAppInfo = viewModel::openAppInfo,
+                                    onUninstall = viewModel::requestUninstall,
+                                    onNotesChange = viewModel::updateNotes,
+                                    onUsernameChange = viewModel::updateUsername,
+                                    onModeChange = viewModel::updateMode,
+                                    onLanguageChange = viewModel::updateLanguage,
+                                    onWallpaperAccentChange = viewModel::updateWallpaperAccent,
+                                    onTileStyleChange = viewModel::updateTileStyle,
+                                    onFreeformChange = viewModel::updateFreeformLaunch,
+                                    onResetLayouts = viewModel::resetLayouts,
+                                    onOpenSystemSettings = viewModel::openSystemSettings,
+                                    onSetDefaultLauncher = viewModel::openDefaultLauncherChooser,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+
+                            LauncherMode.PHONE, LauncherMode.AUTO -> {
+                                // Render Phone Metro grid / drawer / modal views
+                                val phoneScreen = when {
+                                    activeBuiltInModal != null -> 2
+                                    state.showPhoneAllApps -> 1
+                                    else -> 0
+                                }
+                                AnimatedContent(
+                                    targetState = phoneScreen,
+                                    transitionSpec = {
+                                        if (targetState > initialState) {
+                                            (slideInVertically(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)) { it / 6 } +
+                                                scaleIn(initialScale = 0.92f) + fadeIn(tween(220))) togetherWith
+                                                (scaleOut(targetScale = 1.04f) + fadeOut(tween(180)))
+                                        } else {
+                                            (scaleIn(initialScale = 1.04f) + fadeIn(tween(200))) togetherWith
+                                                (slideOutVertically(spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)) { it / 6 } +
+                                                    scaleOut(targetScale = 0.92f) + fadeOut(tween(180)))
+                                        }
+                                    },
+                                    label = "phoneScreenTransition"
+                                ) { screen ->
+                                    when (screen) {
+                                        2 -> modalOverlay(activeBuiltInModal ?: BuiltInWindowType.SETTINGS, false)
+                                        1 -> {
+                                            AllAppsScreen(
+                                                apps = state.installedApps,
+                                                searchQuery = state.searchQuery,
+                                                wallpaperAccent = state.settings.wallpaperAccent,
+                                                tileStyle = state.settings.tileStyle,
+                                                onSearchChange = viewModel::updateSearchQuery,
+                                                onBack = viewModel::closePhoneAllApps,
+                                                onLaunchApp = { app -> viewModel.launchItem(app.packageName, isDesktopMode = false) },
+                                                onPinHome = { app -> viewModel.addTileForApp(isDesktop = false, packageName = app.packageName) },
+                                                onAppInfo = { app -> viewModel.openAppInfo(app.packageName) },
+                                                onUninstall = { app -> viewModel.requestUninstall(app.packageName) },
+                                                modifier = Modifier.fillMaxSize()
                                             )
                                         }
-                                    }
-                                    1 -> {
-                                        // Fullscreen All Apps list/search screen in Phone mode
-                                        AllAppsScreen(
-                                            apps = state.installedApps,
-                                            searchQuery = state.searchQuery,
-                                            wallpaperAccent = state.settings.wallpaperAccent,
-                                            tileStyle = state.settings.tileStyle,
-                                            onSearchChange = viewModel::updateSearchQuery,
-                                            onBack = viewModel::closePhoneAllApps,
-                                            onLaunchApp = { app -> viewModel.launchItem(app.packageName, isDesktopMode = false) },
-                                            onPinHome = { app -> viewModel.addTileForApp(isDesktop = false, packageName = app.packageName) },
-                                            onAppInfo = { app -> viewModel.openAppInfo(app.packageName) },
-                                            onUninstall = { app -> viewModel.requestUninstall(app.packageName) },
-                                            modifier = Modifier.fillMaxSize()
-                                        )
-                                    }
-                                    else -> {
-                                        // Phone Metro tile home screen
-                                        PhoneHomeScreen(
-                                            settings = state.settings,
-                                            tiles = state.phoneTiles,
-                                            allApps = state.installedApps,
-                                            appMap = state.appMap,
-                                            onAllAppsClick = viewModel::openPhoneAllApps,
-                                            onLaunchItem = { pkg ->
-                                                val builtIn = BuiltInWindowType.fromId(pkg)
-                                                if (builtIn != null) activePhoneModal = builtIn
-                                                else viewModel.launchItem(pkg, isDesktopMode = false)
-                                            },
-                                            onOpenSettings = { activePhoneModal = BuiltInWindowType.SETTINGS },
-                                            onUsernameSave = viewModel::updateUsername,
-                                            onUpdateTile = { tile -> viewModel.updateTile(isDesktop = false, updated = tile) },
-                                            onMoveTile = { id, delta -> viewModel.moveTile(isDesktop = false, tileId = id, delta = delta) },
-                                            onDeleteTile = { id -> viewModel.deleteTile(isDesktop = false, tileId = id) },
-                                            onAddTileForApp = { pkg -> viewModel.addTileForApp(isDesktop = false, packageName = pkg) },
-                                            modifier = Modifier.fillMaxSize()
-                                        )
+                                        else -> {
+                                            PhoneHomeScreen(
+                                                settings = state.settings,
+                                                tiles = state.phoneTiles,
+                                                allApps = state.installedApps,
+                                                appMap = state.appMap,
+                                                onAllAppsClick = viewModel::openPhoneAllApps,
+                                                onLaunchItem = { pkg ->
+                                                    val builtIn = BuiltInWindowType.fromId(pkg)
+                                                    if (builtIn != null) activeBuiltInModal = builtIn
+                                                    else viewModel.launchItem(pkg, isDesktopMode = false)
+                                                },
+                                                onOpenSettings = { activeBuiltInModal = BuiltInWindowType.SETTINGS },
+                                                onUsernameSave = viewModel::updateUsername,
+                                                onUpdateTile = { tile -> viewModel.updateTile(isDesktop = false, updated = tile) },
+                                                onMoveTile = { id, delta -> viewModel.moveTile(isDesktop = false, tileId = id, delta = delta) },
+                                                onDeleteTile = { id -> viewModel.deleteTile(isDesktop = false, tileId = id) },
+                                                onAddTileForApp = { pkg -> viewModel.addTileForApp(isDesktop = false, packageName = pkg) },
+                                                modifier = Modifier.fillMaxSize()
+                                            )
+                                        }
                                     }
                                 }
                             }
