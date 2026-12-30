@@ -233,6 +233,19 @@ class AppRepository(private val context: Context) {
         return bitmap
     }
 
+    private fun drawableToBannerBitmap(drawable: Drawable, widthPx: Int, heightPx: Int): Bitmap {
+        if (drawable is BitmapDrawable && drawable.bitmap != null) {
+            val src = drawable.bitmap
+            if (src.width == widthPx && src.height == heightPx) return src
+            return Bitmap.createScaledBitmap(src, widthPx, heightPx, true)
+        }
+        val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        drawable.setBounds(0, 0, canvas.width, canvas.height)
+        drawable.draw(canvas)
+        return bitmap
+    }
+
     private fun extractAccentColor(bitmap: Bitmap, pkg: String): Long {
         var rSum = 0L
         var gSum = 0L
