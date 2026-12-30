@@ -108,4 +108,28 @@
     <string name="toast_uninstall_unavailable">Uninstall unavailable</string>
     <string name="toast_settings_unavailable">Settings unavailable</string>
     <string name="toast_no_apps">No installed apps found</string>
+
+    <!-- Multi-form-factor modes -->
+    <string name="mode_wear">Wear OS</string>
+    <string name="mode_tv">Android TV</string>
+    <string name="mode_car">Android Auto</string>
+    <string name="mode_xr">Android XR</string>
+    <string name="mode_auto_detected">Auto-detected: %1$s</string>
+
+    <!-- Android TV -->
+    <string name="tv_tab_home">Home</string>
+    <string name="tv_favorites">Favorites</string>
+    <string name="tv_jcorp_tools">JCorp Tools</string>
+    <string name="tv_remote_hint">OK — Launch  •  Hold / Menu — Options  •  Back — Return</string>
+
+    <!-- Android Auto / Automotive -->
+    <string name="car_dashboard_title">Driver Dashboard</string>
+    <string name="car_safe_hint">Large high-contrast tiles for touch &amp; rotary controls</string>
+    <string name="car_back">Back</string>
+
+    <!-- Android XR -->
+    <string name="xr_space">Space</string>
+    <string name="xr_workspace_title">Spatial Workspace</string>
+    <string name="xr_status_panel">System Status</string>
+    <string name="xr_recent_apps">Recent</string>
 </resources>

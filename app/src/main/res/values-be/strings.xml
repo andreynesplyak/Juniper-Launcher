@@ -108,4 +108,28 @@
     <string name="toast_uninstall_unavailable">Выдаленне недаступна</string>
     <string name="toast_settings_unavailable">Налады недаступныя</string>
     <string name="toast_no_apps">Усталяваных праграм не знойдзена</string>
+
+    <!-- Multi-form-factor modes -->
+    <string name="mode_wear">Wear OS</string>
+    <string name="mode_tv">Android TV</string>
+    <string name="mode_car">Android Auto</string>
+    <string name="mode_xr">Android XR</string>
+    <string name="mode_auto_detected">Вызначана аўтаматычна: %1$s</string>
+
+    <!-- Android TV -->
+    <string name="tv_tab_home">Галоўная</string>
+    <string name="tv_favorites">Абранае</string>
+    <string name="tv_jcorp_tools">Інструменты JCorp</string>
+    <string name="tv_remote_hint">OK — Запуск  •  Утрыманне / Меню — Опцыі  •  Назад — Вяртанне</string>
+
+    <!-- Android Auto / Automotive -->
+    <string name="car_dashboard_title">Панэль кіроўцы</string>
+    <string name="car_safe_hint">Буйныя кантрасныя пліткі для дотыку і кантролера</string>
+    <string name="car_back">Назад</string>
+
+    <!-- Android XR -->
+    <string name="xr_space">Прастора</string>
+    <string name="xr_workspace_title">Прасторавы працоўны стол</string>
+    <string name="xr_status_panel">Стан сістэмы</string>
+    <string name="xr_recent_apps">Нядаўнія</string>
 </resources>

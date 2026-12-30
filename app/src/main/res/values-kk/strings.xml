@@ -108,4 +108,28 @@
     <string name="toast_uninstall_unavailable">Өшіру қолжетімсіз</string>
     <string name="toast_settings_unavailable">Баптаулар қолжетімсіз</string>
     <string name="toast_no_apps">Орнатылған қолданбалар табылмады</string>
+
+    <!-- Multi-form-factor modes -->
+    <string name="mode_wear">Wear OS</string>
+    <string name="mode_tv">Android TV</string>
+    <string name="mode_car">Android Auto</string>
+    <string name="mode_xr">Android XR</string>
+    <string name="mode_auto_detected">Автоматты анықталды: %1$s</string>
+
+    <!-- Android TV -->
+    <string name="tv_tab_home">Басты</string>
+    <string name="tv_favorites">Таңдаулылар</string>
+    <string name="tv_jcorp_tools">JCorp құралдары</string>
+    <string name="tv_remote_hint">OK — Ашу  •  Ұстау / Мәзір — Опциялар  •  Артқа — Қайту</string>
+
+    <!-- Android Auto / Automotive -->
+    <string name="car_dashboard_title">Жүргізуші тақтасы</string>
+    <string name="car_safe_hint">Түрту және контроллерге арналған үлкен плиткалар</string>
+    <string name="car_back">Артқа</string>
+
+    <!-- Android XR -->
+    <string name="xr_space">Кеңістік</string>
+    <string name="xr_workspace_title">Кеңістіктік жұмыс үстелі</string>
+    <string name="xr_status_panel">Жүйе күйі</string>
+    <string name="xr_recent_apps">Соңғы</string>
 </resources>
