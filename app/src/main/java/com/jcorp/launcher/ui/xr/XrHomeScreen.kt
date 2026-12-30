@@ -225,7 +225,7 @@ fun XrHomeScreen(
                                 )
                                 Text(
                                     text = stringResource(R.string.hello_user, settings.username),
-                                    color = settings.wallpaperAccent.primary.copy(alpha = 0.95f),
+                                    color = Color.White.copy(alpha = 0.82f),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Medium,
                                     modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)

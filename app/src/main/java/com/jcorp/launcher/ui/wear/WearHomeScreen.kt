@@ -168,7 +168,7 @@ fun WearHomeScreen(
                     )
                     Text(
                         text = currentDate,
-                        color = settings.wallpaperAccent.primary.copy(alpha = 0.95f),
+                        color = Color.White.copy(alpha = 0.78f),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,

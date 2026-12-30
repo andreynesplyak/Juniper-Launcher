@@ -144,8 +144,8 @@ fun CarHomeScreen(
                         currentDate = currentDate,
                         activeTab = activeTab,
                         accent = settings.wallpaperAccent.primary,
-                        showBack = activeTab != 0 || !hasDisplayCompat,
-                        onBack = { if (activeTab != 0) activeTab = 0 },
+                        showBack = activeTab != 0 && !hasDisplayCompat,
+                        onBack = { activeTab = 0 },
                         onSelectTab = { activeTab = it },
                         onOpenSettings = { onOpenBuiltIn(BuiltInWindowType.SETTINGS) }
                     )
@@ -180,7 +180,7 @@ fun CarHomeScreen(
                         currentTime = currentTime,
                         activeTab = activeTab,
                         accent = settings.wallpaperAccent.primary,
-                        showBack = activeTab != 0,
+                        showBack = activeTab != 0 && !hasDisplayCompat,
                         onBack = { activeTab = 0 },
                         onSelectTab = { activeTab = it },
                         onOpenSettings = { onOpenBuiltIn(BuiltInWindowType.SETTINGS) }

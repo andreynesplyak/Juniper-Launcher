@@ -283,7 +283,7 @@ fun TvHomeScreen(
                                 fontWeight = FontWeight.Medium
                             )
                         }
-                        val rows = allApps.take(12).chunked(4)
+                        val rows = allApps.take(15).chunked(5)
                         itemsIndexed(rows, key = { idx, _ -> "tv_row_$idx" }) { _, row ->
                             Row(
                                 modifier = Modifier
@@ -300,7 +300,7 @@ fun TvHomeScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                 }
-                                repeat(4 - row.size) {
+                                repeat(5 - row.size) {
                                     Spacer(modifier = Modifier.weight(1f))
                                 }
                             }
